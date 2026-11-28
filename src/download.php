@@ -1,9 +1,31 @@
+
 <?php
+
+// Convert bytes into a readable file size
+function formatBytes(float $bytes): string
+{
+    $units = ["B", "KB", "MB", "GB", "TB"];
+    $index = 0;
+
+    while ($bytes >= 1000 && $index < count($units) - 1) {
+        $bytes /= 1000;
+        $index++;
+    }
+
+    return number_format($bytes, 2) . " " . $units[$index];
+}
 
 echo "Welcome to phpget!\n\n";
 
 // Receive the URL from the user
-$url = trim(readline("Enter URL: "));
+$input = readline("Enter URL: ");
+
+if ($input === false) {
+    echo "Error: Unable to read input.\n";
+    exit(1);
+}
+
+$url = trim($input);
 
 // Validate the URL
 if (!filter_var($url, FILTER_VALIDATE_URL)) {
@@ -71,8 +93,14 @@ if (file_exists($destination) || is_link($destination)) {
 
 echo "Downloading " . $filename . "...\n";
 
+// Record the download start time
+$startTime = microtime(true);
+
 // Retrieve the file
 $content = @file_get_contents($url);
+
+// Record the download end time
+$endTime = microtime(true);
 
 if ($content === false) {
     echo "Error: Download failed.\n";
@@ -87,6 +115,17 @@ if ($written === false || $written !== strlen($content)) {
     exit(1);
 }
 
+// Calculate download statistics
+$fileSize = $written;
+$duration = $endTime - $startTime;
+$speed = $duration > 0 ? $fileSize / $duration : 0;
+
 // Display success message
-echo "Download completed successfully!\n";
+echo "\nDownload completed successfully!\n\n";
+
+// Display download statistics
+echo "Filename: " . $filename . "\n";
+echo "File size: " . formatBytes($fileSize) . "\n";
+echo "Duration: " . number_format($duration, 2) . " seconds\n";
+echo "Average speed: " . formatBytes($speed) . "/s\n";
 echo "Saved to: downloads/" . $filename . "\n";
