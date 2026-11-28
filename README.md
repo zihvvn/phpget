@@ -1,24 +1,23 @@
 # phpget
 
-A tiny file downloader built with pure PHP for fun and learning.
+A little file downloader written in pure PHP, built for fun and to get better at PHP.
 
-No frameworks. No Composer. No external dependencies. Just PHP doing its thing.
+What started as a few lines of code somehow turned into a little CLI tool.
 
-## Why?
+No frameworks, no Composer, no fancy stuff. Just PHP.
 
-I built this little project to get more comfortable with PHP and understand how downloading files, handling URLs, and working with the filesystem actually work.
+## What it can do
 
-## What it does
+- Download files from URLs
+- Download multiple files
+- Show live progress, speed and file size
+- Retry failed downloads
+- Save files with custom names and locations
+- Keep track of download history
 
-- Downloads files directly from URLs.
-- Validates HTTP and HTTPS URLs.
-- Automatically extracts filenames.
-- Prevents accidental file overwrites.
-- Handles common errors.
+## Give it a try
 
-## Getting started
-
-Make sure you have PHP 8.0 or higher, the readline extension, and `allow_url_fopen` enabled.
+Requires PHP 8.3+ with cURL and readline for interactive mode. Libcurl 7.85+ is required.
 
 ```bash
 git clone https://github.com/zihvvn/phpget.git
@@ -26,16 +25,16 @@ cd phpget
 php src/download.php
 ```
 
-Paste a direct file URL and let PHP do the rest. Your file will appear in the `downloads/` folder.
+To see what else you can do:
 
-## What I learned
+```bash
+php src/download.php --help
+```
 
-- PHP fundamentals
-- URL parsing and validation
-- HTTP requests
-- File handling
-- Type safety and error handling
+## Why I built this
 
-## A little note
+Simply to explore PHP outside of Laravel, learn how things work under the hood, and have some fun along the way.
 
-This is a small learning project designed for downloading individual small files.
+Nothing too serious. Just learning by building.
+
+Built out of curiosity, one commit at a time.
